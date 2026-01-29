@@ -1,4 +1,29 @@
 """
+<<<<<<< HEAD
+NER Processor - Sprint 2
+========================
+Módulo para procesamiento NER avanzado con EntityLinker y UMLS.
+
+Funcionalidades:
+- Carga de modelos NER biomédicos (SciBERT, BC5CDR)
+- EntityLinker con UMLS (~4M conceptos médicos)
+- Enriquecimiento con CUI, definiciones, TUI
+- Clasificación semántica por categorías
+- Detección de contexto (temporalidad, negación)
+- Expansión de abreviaturas
+"""
+
+import json
+import warnings
+from datetime import datetime
+from collections import defaultdict
+from typing import Dict, List, Optional, Tuple, Any
+
+warnings.filterwarnings('ignore')
+
+
+# Mapeo de TUI (Type Unique Identifier) a categorías médicas
+=======
 NER Processing Module for Sprint 2
 Handles Named Entity Recognition with multiple models and EntityLinker with UMLS.
 
@@ -36,6 +61,7 @@ except ImportError as e:
 
 
 # TUI (Type Unique Identifier) Categories for UMLS classification
+>>>>>>> 1153ffd7758bc340317c7e488255e2c36429ef08
 TUI_CATEGORIES = {
     "ENFERMEDAD": {
         "T047",  # Disease or Syndrome
@@ -71,6 +97,346 @@ TUI_CATEGORIES = {
 }
 
 
+<<<<<<< HEAD
+def clasificar_por_tui(tui_codes: List[str]) -> str:
+    """
+    Clasifica una entidad basándose en sus códigos TUI.
+    
+    Args:
+        tui_codes: Lista de códigos TUI de UMLS
+        
+    Returns:
+        Categoría médica (ENFERMEDAD, MEDICAMENTO, SINTOMA, ANATOMIA, PROCEDIMIENTO, OTRO)
+    """
+    for categoria, tuis in TUI_CATEGORIES.items():
+        if any(tui in tuis for tui in tui_codes):
+            return categoria
+    return "OTRO"
+
+
+def load_models(use_entity_linker: bool = True, progress_callback=None):
+    """
+    Carga los modelos NER necesarios.
+    
+    Args:
+        use_entity_linker: Si True, configura EntityLinker con UMLS
+        progress_callback: Función para reportar progreso (opcional)
+        
+    Returns:
+        Tuple con (nlp_scibert, nlp_bc5cdr, linker)
+        
+    Raises:
+        ImportError: Si las librerías necesarias no están instaladas
+        Exception: Si hay problemas cargando los modelos
+    """
+    try:
+        import spacy
+        import scispacy
+        from scispacy.abbreviation import AbbreviationDetector
+        
+        if use_entity_linker:
+            from scispacy.linking import EntityLinker
+    except ImportError as e:
+        raise ImportError(
+            f"Error importando dependencias: {e}\n"
+            "Asegúrate de instalar: pip install scispacy spacy"
+        )
+    
+    if progress_callback:
+        progress_callback("Cargando SciBERT...")
+    
+    # Cargar SciBERT
+    try:
+        nlp_scibert = spacy.load("en_core_sci_scibert")
+    except OSError:
+        raise Exception(
+            "Modelo SciBERT no encontrado. Instala con:\n"
+            "pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_scibert-0.5.4.tar.gz"
+        )
+    
+    # Agregar detector de abreviaturas
+    nlp_scibert.add_pipe("abbreviation_detector")
+    
+    if progress_callback:
+        progress_callback("Cargando BC5CDR...")
+    
+    # Cargar BC5CDR
+    try:
+        nlp_bc5cdr = spacy.load("en_ner_bc5cdr_md")
+    except OSError:
+        raise Exception(
+            "Modelo BC5CDR no encontrado. Instala con:\n"
+            "pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz"
+        )
+    
+    linker = None
+    if use_entity_linker:
+        if progress_callback:
+            progress_callback("Configurando EntityLinker con UMLS (esto puede tomar varios minutos la primera vez)...")
+        
+        # Configurar EntityLinker
+        nlp_scibert.add_pipe(
+            "scispacy_linker",
+            config={
+                "resolve_abbreviations": True,
+                "linker_name": "umls",
+                "threshold": 0.75,
+                "k": 30,
+                "max_entities_per_mention": 3
+            }
+        )
+        
+        linker = nlp_scibert.get_pipe("scispacy_linker")
+        
+        if progress_callback:
+            progress_callback(f"EntityLinker configurado con {len(linker.kb.cui_to_entity):,} conceptos UMLS")
+    
+    return nlp_scibert, nlp_bc5cdr, linker
+
+
+def detectar_contexto(texto: str, entidad_texto: str, posicion: Tuple[int, int]) -> Dict[str, Any]:
+    """
+    Detecta el contexto de una entidad (temporal, negación, certeza).
+    
+    Args:
+        texto: Texto completo
+        entidad_texto: Texto de la entidad
+        posicion: Tupla (inicio, fin) de la entidad
+        
+    Returns:
+        dict con información de contexto
+    """
+    inicio, fin = posicion
+    
+    # Obtener ventana de contexto (50 caracteres antes y después)
+    ventana_inicio = max(0, inicio - 50)
+    ventana_fin = min(len(texto), fin + 50)
+    contexto = texto[ventana_inicio:ventana_fin].lower()
+    
+    resultado = {}
+    
+    # Detección de temporalidad
+    patrones_temporal = {
+        "antecedente": ["antecedentes", "antecedente de", "historia de", "diagnosticado hace"],
+        "actual": ["actualmente", "acude por", "presenta", "refiere", "motivo de consulta"],
+        "pasado": ["hace", "desde hace", "años de evolución", "meses de evolución", "días de evolución"]
+    }
+    
+    for tipo, patrones in patrones_temporal.items():
+        if any(patron in contexto for patron in patrones):
+            resultado["temporalidad"] = tipo
+            break
+    
+    # Detección de negación
+    patrones_negacion = ["niega", "sin", "no presenta", "se descarta", "negativo", "ausencia de"]
+    resultado["negacion"] = any(patron in contexto for patron in patrones_negacion)
+    
+    # Detección de certeza
+    if any(palabra in contexto for palabra in ["confirmado", "diagnosticado", "evidencia de"]):
+        resultado["certeza"] = "confirmado"
+    elif any(palabra in contexto for palabra in ["probable", "posible", "sospecha"]):
+        resultado["certeza"] = "probable"
+    else:
+        resultado["certeza"] = "mencionado"
+    
+    return resultado
+
+
+def enriquecer_entidad(entidad_span, linker) -> Dict[str, Any]:
+    """
+    Enriquece una entidad con información de UMLS.
+    
+    Args:
+        entidad_span: Span de spacy con la entidad
+        linker: EntityLinker de scispacy
+        
+    Returns:
+        dict con información enriquecida
+    """
+    entidad_info = {
+        "texto_original": entidad_span.text,
+        "tipo_ner": entidad_span.label_,
+        "posicion": (entidad_span.start_char, entidad_span.end_char),
+    }
+    
+    # Intentar obtener información de UMLS si está vinculada
+    if linker and hasattr(entidad_span._, 'kb_ents') and entidad_span._.kb_ents:
+        # Tomar la mejor coincidencia (primera)
+        umls_id, score = entidad_span._.kb_ents[0]
+        
+        # Obtener información completa de UMLS
+        if umls_id in linker.kb.cui_to_entity:
+            umls_entity = linker.kb.cui_to_entity[umls_id]
+            
+            entidad_info.update({
+                "umls_id": umls_id,
+                "nombre_normalizado": umls_entity.canonical_name,
+                "definicion": umls_entity.definition if umls_entity.definition else "Sin definición disponible",
+                "tipos_semanticos": list(umls_entity.types),
+                "categoria": clasificar_por_tui(umls_entity.types),
+                "sinonimos": list(umls_entity.aliases)[:5],  # Top 5 sinónimos
+                "score_linking": round(score, 3),
+            })
+            
+            # Obtener todas las alternativas
+            alternativas = []
+            for alt_id, alt_score in entidad_span._.kb_ents[1:]:
+                if alt_id in linker.kb.cui_to_entity:
+                    alt_entity = linker.kb.cui_to_entity[alt_id]
+                    alternativas.append({
+                        "umls_id": alt_id,
+                        "nombre": alt_entity.canonical_name,
+                        "score": round(alt_score, 3)
+                    })
+            
+            if alternativas:
+                entidad_info["alternativas"] = alternativas
+    else:
+        # Sin EntityLinker, clasificar por tipo NER básico
+        tipo_ner = entidad_span.label_
+        if tipo_ner in ["DISEASE"]:
+            entidad_info["categoria"] = "ENFERMEDAD"
+        elif tipo_ner in ["CHEMICAL"]:
+            entidad_info["categoria"] = "MEDICAMENTO"
+        else:
+            entidad_info["categoria"] = "OTRO"
+    
+    return entidad_info
+
+
+def process_clinical_text(
+    texto: str,
+    nlp_scibert,
+    nlp_bc5cdr,
+    linker=None,
+    progress_callback=None
+) -> Dict[str, Any]:
+    """
+    Pipeline completo: extracción, enriquecimiento, clasificación.
+    
+    Args:
+        texto: Texto clínico a procesar
+        nlp_scibert: Modelo SciBERT cargado
+        nlp_bc5cdr: Modelo BC5CDR cargado
+        linker: EntityLinker (opcional)
+        progress_callback: Función para reportar progreso (opcional)
+        
+    Returns:
+        dict con resultados estructurados
+    """
+    if progress_callback:
+        progress_callback("Ejecutando NER con SciBERT...")
+    
+    # Ejecutar modelos NER
+    doc_scibert = nlp_scibert(texto)
+    
+    if progress_callback:
+        progress_callback("Ejecutando NER con BC5CDR...")
+    
+    doc_bc5cdr = nlp_bc5cdr(texto)
+    
+    # Estructura de salida
+    output = {
+        "metadatos": {
+            "fecha_procesamiento": datetime.now().isoformat(),
+            "modelos_usados": ["en_core_sci_scibert", "en_ner_bc5cdr_md"],
+            "knowledge_base": "UMLS" if linker else "None",
+            "total_conceptos_umls": len(linker.kb.cui_to_entity) if linker else 0
+        },
+        "texto_original": texto,
+        "entidades_por_categoria": defaultdict(list),
+        "entidades_bc5cdr": [],
+        "abreviaturas": [],
+        "estadisticas": defaultdict(int)
+    }
+    
+    if progress_callback:
+        progress_callback("Procesando abreviaturas...")
+    
+    # Procesar abreviaturas
+    for abrv in doc_scibert._.abbreviations:
+        output["abreviaturas"].append({
+            "abreviatura": abrv.text,
+            "forma_larga": abrv._.long_form.text,
+            "posicion": (abrv.start_char, abrv.end_char)
+        })
+    
+    if progress_callback:
+        progress_callback("Enriqueciendo entidades...")
+    
+    # Procesar entidades de SciBERT (con EntityLinker si está disponible)
+    for ent in doc_scibert.ents:
+        entidad_enriquecida = enriquecer_entidad(ent, linker)
+        contexto = detectar_contexto(texto, ent.text, (ent.start_char, ent.end_char))
+        entidad_enriquecida["contexto"] = contexto
+        
+        categoria = entidad_enriquecida.get("categoria", "OTRO")
+        output["entidades_por_categoria"][categoria].append(entidad_enriquecida)
+        output["estadisticas"][categoria] += 1
+    
+    # Procesar entidades de BC5CDR (más específicas para enfermedades/químicos)
+    for ent in doc_bc5cdr.ents:
+        entidad_bc5cdr = {
+            "texto": ent.text,
+            "tipo": ent.label_,
+            "posicion": (ent.start_char, ent.end_char),
+            "contexto": detectar_contexto(texto, ent.text, (ent.start_char, ent.end_char))
+        }
+        output["entidades_bc5cdr"].append(entidad_bc5cdr)
+    
+    # Convertir defaultdict a dict normal para JSON
+    output["entidades_por_categoria"] = dict(output["entidades_por_categoria"])
+    output["estadisticas"] = dict(output["estadisticas"])
+    
+    if progress_callback:
+        progress_callback("Procesamiento completado!")
+    
+    return output
+
+
+def export_to_json(resultados: Dict[str, Any], filename: str = "ner_results.json") -> str:
+    """
+    Exporta resultados a JSON.
+    
+    Args:
+        resultados: Diccionario con resultados del procesamiento
+        filename: Nombre del archivo de salida
+        
+    Returns:
+        JSON string
+    """
+    return json.dumps(resultados, ensure_ascii=False, indent=2)
+
+
+def export_to_csv_format(resultados: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """
+    Convierte resultados a formato tabular para CSV.
+    
+    Args:
+        resultados: Diccionario con resultados del procesamiento
+        
+    Returns:
+        Lista de diccionarios (filas para CSV)
+    """
+    rows = []
+    
+    for categoria, entidades in resultados["entidades_por_categoria"].items():
+        for ent in entidades:
+            row = {
+                "Texto": ent["texto_original"],
+                "Categoría": categoria,
+                "Tipo NER": ent.get("tipo_ner", ""),
+                "UMLS CUI": ent.get("umls_id", ""),
+                "Nombre Normalizado": ent.get("nombre_normalizado", ""),
+                "Score": ent.get("score_linking", ""),
+                "Temporalidad": ent.get("contexto", {}).get("temporalidad", ""),
+                "Negación": "Sí" if ent.get("contexto", {}).get("negacion", False) else "No",
+                "Certeza": ent.get("contexto", {}).get("certeza", ""),
+            }
+            rows.append(row)
+    
+    return rows
+=======
 class ChromaDBLinker:
     """
     Lightweight Entity Linker using ChromaDB (avoids loading full UMLS in RAM).
@@ -631,3 +997,4 @@ def export_to_json(resultados: Dict[str, Any], filename: str = "ner_resultados.j
         f.write(json_str)
     
     return json_str
+>>>>>>> 1153ffd7758bc340317c7e488255e2c36429ef08

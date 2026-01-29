@@ -1,4 +1,185 @@
 """
+<<<<<<< HEAD
+RAG Processor - Sprint 4
+========================
+Módulo para el sistema de Recuperación Aumentada (RAG) médico.
+
+Funcionalidades:
+- Traducción bilingüe ES ↔ EN (Helsinki-NLP)
+- Gestión de Vector DB (Chroma + PubMedBERT)
+- Integración de LLM Médico (Qwen2.5-3B-Instruct)
+- Enriquecimiento de consultas con entidades NER
+"""
+
+import os
+import json
+import torch
+import warnings
+from pathlib import Path
+from datetime import datetime
+from typing import Dict, List, Optional, Tuple, Any
+
+# LangChain
+from langchain_community.document_loaders import DirectoryLoader, TextLoader
+from langchain_text_splitters import RecursiveCharacterTextSplitter
+from langchain_community.vectorstores import Chroma
+from langchain_huggingface import HuggingFaceEmbeddings
+from langchain_core.prompts import PromptTemplate
+
+# Transformers
+from transformers import MarianMTModel, MarianTokenizer, AutoModelForCausalLM, AutoTokenizer
+
+warnings.filterwarnings('ignore')
+
+class TraductorMedico:
+    """Sistema de traducción bilingüe con modelos Helsinki-NLP."""
+    
+    def __init__(self, model_path: str = "Helsinki-NLP/opus-mt"):
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.tokenizer_es_en = None
+        self.model_es_en = None
+        self.tokenizer_en_es = None
+        self.model_en_es = None
+
+    def load_models(self, progress_callback=None):
+        if progress_callback: progress_callback("Cargando traductor ES -> EN...")
+        self.tokenizer_es_en = MarianTokenizer.from_pretrained('Helsinki-NLP/opus-mt-es-en')
+        self.model_es_en = MarianMTModel.from_pretrained('Helsinki-NLP/opus-mt-es-en').to(self.device)
+        
+        if progress_callback: progress_callback("Cargando traductor EN -> ES...")
+        self.tokenizer_en_es = MarianTokenizer.from_pretrained('Helsinki-NLP/opus-mt-en-es')
+        self.model_en_es = MarianMTModel.from_pretrained('Helsinki-NLP/opus-mt-en-es').to(self.device)
+
+    def traducir_es_en(self, texto: str) -> str:
+        if not self.model_es_en: return texto
+        inputs = self.tokenizer_es_en(texto, return_tensors="pt", padding=True, truncation=True, max_length=512).to(self.device)
+        translated = self.model_es_en.generate(**inputs)
+        return self.tokenizer_es_en.decode(translated[0], skip_special_tokens=True)
+
+    def traducir_en_es(self, texto: str) -> str:
+        if not self.model_en_es: return texto
+        # Dividir texto largo si es necesario (limite de 512 tokens)
+        inputs = self.tokenizer_en_es(texto, return_tensors="pt", padding=True, truncation=True, max_length=512).to(self.device)
+        translated = self.model_en_es.generate(**inputs)
+        return self.tokenizer_en_es.decode(translated[0], skip_special_tokens=True)
+
+class QwenMedical:
+    """Wrapper para Qwen2.5-3B-Instruct."""
+    
+    def __init__(self, model_id: str = "Qwen/Qwen2.5-3B-Instruct"):
+        self.model_id = model_id
+        self.model = None
+        self.tokenizer = None
+        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+
+    def load_models(self, progress_callback=None):
+        if progress_callback: progress_callback(f"Cargando LLM {self.model_id} (esto puede tardar)...")
+        self.model = AutoModelForCausalLM.from_pretrained(
+            self.model_id,
+            torch_dtype="auto",
+            device_map="auto" if torch.cuda.is_available() else None
+        )
+        if not torch.cuda.is_available():
+            self.model = self.model.to("cpu")
+            
+        self.tokenizer = AutoTokenizer.from_pretrained(self.model_id)
+        
+        self.system_prompt = """You are a specialized medical assistant for clinical diagnosis.
+Analyze the clinical case using the provided medical knowledge from guidelines.
+Provide evidence-based differential diagnoses and management recommendations.
+Always cite specific guideline references when available.
+Be concise but thorough."""
+
+    def invoke(self, prompt: str, max_new_tokens: int = 512) -> str:
+        if not self.model: return "Modelo no cargado."
+        
+        messages = [
+            {"role": "system", "content": self.system_prompt},
+            {"role": "user", "content": prompt}
+        ]
+        
+        text = self.tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
+        model_inputs = self.tokenizer([text], return_tensors="pt").to(self.model.device)
+        
+        generated_ids = self.model.generate(
+            **model_inputs,
+            max_new_tokens=max_new_tokens,
+            do_sample=True,
+            temperature=0.3
+        )
+        
+        generated_ids = [
+            output_ids[len(input_ids):]
+            for input_ids, output_ids in zip(model_inputs.input_ids, generated_ids)
+        ]
+        
+        return self.tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0].strip()
+
+class RagSystem:
+    """Sistema RAG con Chroma y PubMedBERT."""
+    
+    def __init__(self, knowledge_dir: str = "medical_knowledge", db_dir: str = "chroma_medical_db"):
+        self.knowledge_dir = Path(knowledge_dir)
+        self.db_dir = Path(db_dir)
+        self.knowledge_dir.mkdir(exist_ok=True)
+        self.vector_db = None
+        self.embeddings = None
+
+    def init_db(self, progress_callback=None):
+        if progress_callback: progress_callback("Configurando embeddings PubMedBERT...")
+        self.embeddings = HuggingFaceEmbeddings(
+            model_name="microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract",
+            model_kwargs={'device': 'cpu'},
+            encode_kwargs={'normalize_embeddings': True}
+        )
+        
+        if self.db_dir.exists() and any(self.db_dir.iterdir()):
+            if progress_callback: progress_callback("Cargando base de datos Chroma existente...")
+            self.vector_db = Chroma(
+                persist_directory=str(self.db_dir),
+                embedding_function=self.embeddings
+            )
+        else:
+            if progress_callback: progress_callback("Creando nueva base de datos vectorial...")
+            # Aquí se podrían crear documentos por defecto si no existen
+            loader = DirectoryLoader(str(self.knowledge_dir), glob="**/*.txt", loader_cls=TextLoader)
+            documents = loader.load()
+            
+            text_splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=100)
+            chunks = text_splitter.split_documents(documents)
+            
+            if not chunks:
+                if progress_callback: progress_callback("⚠️ No se encontraron documentos en medical_knowledge. Creando BD vacía...")
+                # Create a minimal document so Chroma doesn't fail
+                from langchain_core.documents import Document
+                chunks = [Document(page_content="Medical Knowledge Base Initialized. Please add documents to medical_knowledge folder.", metadata={"source": "system"})]
+            
+            self.vector_db = Chroma.from_documents(
+                documents=chunks,
+                embedding=self.embeddings,
+                persist_directory=str(self.db_dir)
+            )
+
+    def get_relevant_documents(self, query: str, k: int = 3) -> List[Any]:
+        if not self.vector_db: return []
+        return self.vector_db.similarity_search(query, k=k)
+
+def enriquecer_query_con_ner(texto_en: str, resultados_ner: Dict) -> str:
+    """Enriquece la consulta con entidades médicas detectadas."""
+    query = f"Clinical case: {texto_en}\n\n"
+    
+    entidades = resultados_ner.get('entidades_por_categoria', {})
+    
+    if 'ENFERMEDAD' in entidades:
+        query += "Conditions: " + ", ".join([e.get('nombre_normalizado', e['texto_original']) for e in entidades['ENFERMEDAD']]) + "\n"
+    if 'SINTOMA' in entidades:
+        query += "Symptoms: " + ", ".join([e.get('nombre_normalizado', e['texto_original']) for e in entidades['SINTOMA']]) + "\n"
+    if 'MEDICAMENTO' in entidades:
+        query += "Medications: " + ", ".join([e.get('nombre_normalizado', e['texto_original']) for e in entidades['MEDICAMENTO']]) + "\n"
+        
+    query += "\nAnalyze the case, provide differential diagnosis and management plan."
+    return query
+=======
 RAG Processor - Lite & Complete Modes
 =====================================
 Lite: Only user documents (fast, low RAM)
@@ -461,3 +642,4 @@ RESPUESTA:"""
             metadata={"hnsw:space": "cosine"}
         )
         print("🗑️ Documentos eliminados")
+>>>>>>> 1153ffd7758bc340317c7e488255e2c36429ef08

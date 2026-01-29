@@ -1,0 +1,43 @@
+
+GUIDELINE: CONGESTIVE HEART FAILURE (CHF)
+RISK FACTORS:
+- Hypertension (main cause)
+- Diabetes Mellitus
+- Coronary artery disease
+- Advanced age (>65 years)
+CLINICAL PRESENTATION:
+Symptoms:
+- Exertional dyspnea (cardinal symptom)
+- Orthopnea
+- Paroxysmal nocturnal dyspnea
+- Fatigue
+- Lower limb edema
+Signs:
+- Tachycardia
+- Pulmonary crackles
+- Jugular venous distension
+- Hepatomegaly
+DIAGNOSIS:
+1. Echocardiogram (Gold standard)
+   - Evaluate EF (ejection fraction)
+2. BNP/Pro-BNP
+   - BNP >100 pg/mL suggests HF
+3. Chest X-ray
+   - Cardiomegaly, pulmonary congestion
+TREATMENT:
+General measures:
+- Salt restriction (<2g/day)
+- Fluid control
+  - Moderate exercise (when stable)
+Pharmacologic:
+- Diuretics (furosemide)
+- ACE inhibitors/ARBs (continue if already taking)
+- ⚠️ METFORMIN: CONTRAINDICATED in decompensated HF
+  * Risk of lactic acidosis
+  * Temporarily suspend
+DIABETIC PATIENT WITH HF:
+- Adjust hypoglycemics (avoid metformin)
+- Strict BP control
+- Frequent monitoring
+REFERENCE: ESC Guidelines for Heart Failure 2024
+        

@@ -3,9 +3,14 @@
 # Dependencias del proyecto
 # =============================================================================
 
-# Core
-numpy>=2.0.0
-pandas>=2.0.0
+# Core dependencies
+# Note: numpy<2.0 required for scispacy compatibility
+numpy>=1.24.0,<2.0
+pandas>=2.0.0,<2.3.0
+python-dateutil==2.9.0.post0
+pytz==2025.2
+six==1.17.0
+tzdata==2025.2
 requests>=2.31.0
 
 # Streamlit - UI
@@ -14,14 +19,17 @@ streamlit>=1.29.0
 # Machine Learning - Transformers
 transformers>=4.35.0
 torch>=2.0.0
+sentencepiece>=0.2.0
+sacremoses>=0.1.1
+accelerate>=1.0.0
 
 # NLP - NER médico
 spacy>=3.7.0,<3.8.0
 scispacy>=0.5.4
 
 # ChromaDB - Base de datos vectorial
-chromadb>=0.4.0
-sentence-transformers>=2.2.0
+chromadb>=1.3.0
+sentence-transformers>=5.0.0
 
 # PDF Processing
 pypdf>=4.0.0
@@ -35,11 +43,18 @@ tqdm>=4.65.0
 # Visualization
 plotly>=5.18.0
 
+# LangChain and RAG
+langchain-community>=0.4.0
+langchain-text-splitters>=1.1.0
+langchain-core>=0.3.0
+langchain-huggingface>=1.2.0
+
 # =============================================================================
 # MODELOS SCISPACY (instalar manualmente después de pip install)
 # =============================================================================
 # pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_sm-0.5.4.tar.gz
 # pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_scibert-0.5.4.tar.gz
+# pip install https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_ner_bc5cdr_md-0.5.4.tar.gz
 
 # =============================================================================
 # OLLAMA (instalar por separado)

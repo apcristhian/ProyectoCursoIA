@@ -1,0 +1,781 @@
+{
+  "historia_original": "\nPaciente varón de 65 años, acude a emergencia por cuadro de 3 días de\nevolución caracterizado por disnea de medianos esfuerzos y dolor torácico opresivo.\n\nAntecedentes: Hipertensión arterial diagnosticada hace 10 años y Diabetes\nMellitus tipo 2.\n\nActualmente en tratamiento con Losartán 50mg cada 12 horas y Metformina 850mg\nuna vez al día.\n\nAl examen físico: PA 150/90 mmHg, FC 95 lpm. Murmullo vesicular disminuido en bases.\n\nNiega alergias a medicamentos conocidos. Se descarta infarto agudo de miocardio\npor enzimas cardiacas negativas.\n    ",
+  "traduccion_en": "A 65-year-old male comes to an emergency due to a 3-day condition characterized by dyspnea of medium effort and oppressive chest pain. Background: Hypertension diagnosed 10 years ago and Diabetes Mellitus type 2. Currently in treatment with Losartan 50mg every 12 hours and Metformin 850mg once a day. Physical examination: PA 150/90 mmHg, FC 95 bpm. Decreased vesicular murmur in bases. It denies allergies to known medications. Acute myocardial infarction by negative cardiac enzymes is ruled out.",
+  "entidades_detectadas": {
+    "metadatos": {
+      "fecha_procesamiento": "2026-01-06T21:05:24.512476",
+      "modelos_usados": [
+        "d4data/biomedical-ner-all",
+        "en_core_sci_scibert",
+        "en_ner_bc5cdr_md"
+      ],
+      "knowledge_base": "UMLS"
+    },
+    "texto_original": "A 65-year-old male comes to an emergency due to a 3-day condition characterized by dyspnea of medium effort and oppressive chest pain. Background: Hypertension diagnosed 10 years ago and Diabetes Mellitus type 2. Currently in treatment with Losartan 50mg every 12 hours and Metformin 850mg once a day. Physical examination: PA 150/90 mmHg, FC 95 bpm. Decreased vesicular murmur in bases. It denies allergies to known medications. Acute myocardial infarction by negative cardiac enzymes is ruled out.",
+    "entidades_por_categoria": {
+      "OTRO": [
+        {
+          "texto_original": "male",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            14,
+            18
+          ],
+          "umls_id": "C0086582",
+          "nombre_normalizado": "Males",
+          "definicion": "A person who belongs to the sex that normally produces sperm. The term is used to indicate biological sex distinctions, cultural gender role distinctions, or both.",
+          "tipos_semanticos": [
+            "T032"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "Male individual",
+            "Male structure",
+            "Male",
+            "Sex Male",
+            "Male structure (body structure)"
+          ],
+          "score_linking": 0.995,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "comes",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            19,
+            24
+          ],
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "emergency",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            31,
+            40
+          ],
+          "umls_id": "C0013956",
+          "nombre_normalizado": "Emergency Situation",
+          "definicion": "A sudden unforeseen crisis that requires immediate action.",
+          "tipos_semanticos": [
+            "T067"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "emergencies",
+            "Emergency situation",
+            "emergency situations",
+            "Emergency Situation",
+            "emergency"
+          ],
+          "score_linking": 0.991,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "condition",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            56,
+            65
+          ],
+          "umls_id": "C0348080",
+          "nombre_normalizado": "Condition",
+          "definicion": "A state of being, such as a state of health.",
+          "tipos_semanticos": [
+            "T080"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "Condition (attribute)",
+            "Condition"
+          ],
+          "score_linking": 0.965,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "characterized",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            66,
+            79
+          ],
+          "umls_id": "C1880022",
+          "nombre_normalizado": "Characterization",
+          "definicion": "The act of describing distinctive characteristics or essential features.",
+          "tipos_semanticos": [
+            "T052"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "Characterized"
+          ],
+          "score_linking": 0.968,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "medium",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            94,
+            100
+          ],
+          "umls_id": "C0009458",
+          "nombre_normalizado": "Communications Media",
+          "definicion": "The means of interchanging or transmitting and receiving information. Historically the media were written: books, journals, newspapers, and other publications; in the modern age the media include, in addition, radio, television, computers, and information networks.",
+          "tipos_semanticos": [
+            "T170"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "communication media",
+            "forms communication",
+            "Communications Media",
+            "Media, Communications",
+            "communications media"
+          ],
+          "score_linking": 0.988,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "effort",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            101,
+            107
+          ],
+          "umls_id": "C0015264",
+          "nombre_normalizado": "Exertion",
+          "definicion": "Physical or mental energy; hard work.",
+          "tipos_semanticos": [
+            "T040"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "effort",
+            "Effort",
+            "Exertion, NOS",
+            "exerted",
+            "exerting"
+          ],
+          "score_linking": 0.97,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "oppressive",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            112,
+            122
+          ],
+          "contexto": {
+            "temporalidad": "antecedente",
+            "negacion": true,
+            "certeza": "confirmado"
+          }
+        },
+        {
+          "texto_original": "treatment",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            226,
+            235
+          ],
+          "umls_id": "C0039798",
+          "nombre_normalizado": "therapeutic aspects",
+          "definicion": "Used with diseases for therapeutic interventions except drug therapy, diet therapy, radiotherapy, and surgery, for which specific subheadings exist. The concept is also used for articles and books dealing with multiple therapies.",
+          "tipos_semanticos": [
+            "T169"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "treatment",
+            "therapy",
+            "disease management"
+          ],
+          "score_linking": 0.97,
+          "contexto": {
+            "temporalidad": "actual",
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "hours",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            264,
+            269
+          ],
+          "umls_id": "C0439227",
+          "nombre_normalizado": "Hour",
+          "definicion": "A unit measure of time equal to 3,600 seconds or 60 minutes. It is approximately 1/24 of a median day.",
+          "tipos_semanticos": [
+            "T079"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "h - hour",
+            "hours",
+            "hr",
+            "hrs",
+            "hour"
+          ],
+          "score_linking": 0.998,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "day",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            297,
+            300
+          ],
+          "umls_id": "C0332173",
+          "nombre_normalizado": "Daily",
+          "definicion": "Occurring or done each day.",
+          "tipos_semanticos": [
+            "T079"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "Every Day",
+            "daily",
+            "quaque die",
+            "each day",
+            "Daily"
+          ],
+          "score_linking": 0.997,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "Physical examination",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            302,
+            322
+          ],
+          "umls_id": "C0031809",
+          "nombre_normalizado": "Physical Examination",
+          "definicion": "Systematic and thorough inspection of the patient for physical signs of disease or abnormality.",
+          "tipos_semanticos": [
+            "T058"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "examinations",
+            "examination",
+            "Assessment",
+            "Physical assessment, NOS",
+            "physical assessment"
+          ],
+          "score_linking": 0.968,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "PA",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            324,
+            326
+          ],
+          "umls_id": "C0030853",
+          "nombre_normalizado": "Pennsylvania",
+          "definicion": "State bounded on the north by New York and Lake Erie, on the east by Delaware and New Jersey, on the south by Delaware and Maryland, and on the west by Ohio and West Virginia.",
+          "tipos_semanticos": [
+            "T083"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "Pennsylvania",
+            "pennsylvania",
+            "PA",
+            "Pennsylvania (geographic location)"
+          ],
+          "score_linking": 0.97,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "mmHg",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            334,
+            338
+          ],
+          "umls_id": "C0439475",
+          "nombre_normalizado": "mmHg",
+          "definicion": "A non-SI unit of pressure equal to 133,332 Pa or 1.316E10-3 standard atmosphere. Use of this unit is generally deprecated by ISO and IUPAC.",
+          "tipos_semanticos": [
+            "T081"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "millimeter of mercury",
+            "millimeter of mercury (mmHg)",
+            "Millimeter of Mercury",
+            "Millimeter of mercury (qualifier value)",
+            "torr"
+          ],
+          "score_linking": 0.989,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "FC",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            340,
+            342
+          ],
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "Decreased vesicular",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            351,
+            370
+          ],
+          "contexto": {
+            "negacion": true,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "bases",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            381,
+            386
+          ],
+          "umls_id": "C0178499",
+          "nombre_normalizado": "Base",
+          "definicion": "A substance that dissociates to give hydroxide ions in aqueous solutions; a substance capable of donating a pair of electrons (to an acid) for the formation of a coordinate covalent bond; a substance whose molecule or ion can combine with a proton (hydrogen ion); a substance that combines with acids to form salts.",
+          "tipos_semanticos": [
+            "T120"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "base (chemistry)",
+            "base",
+            "Base, NOS",
+            "Basic",
+            "Base"
+          ],
+          "score_linking": 0.978,
+          "contexto": {
+            "negacion": true,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "denies",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            391,
+            397
+          ],
+          "contexto": {
+            "negacion": true,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "cardiac enzymes",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            470,
+            485
+          ],
+          "umls_id": "C0443763",
+          "nombre_normalizado": "Cardiac enzymes",
+          "definicion": "Sin definición",
+          "tipos_semanticos": [
+            "T116",
+            "T126"
+          ],
+          "categoria": "OTRO",
+          "sinonimos": [
+            "Cardiac enzymes",
+            "Cardiac enzyme (substance)",
+            "cardiac enzymes",
+            "Cardiac enzyme",
+            "cardiac enzyme"
+          ],
+          "score_linking": 0.981,
+          "contexto": {
+            "negacion": true,
+            "certeza": "mencionado"
+          }
+        }
+      ],
+      "SINTOMA": [
+        {
+          "texto_original": "dyspnea",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            83,
+            90
+          ],
+          "umls_id": "C0013404",
+          "nombre_normalizado": "Dyspnea",
+          "definicion": "Difficult or labored breathing.",
+          "tipos_semanticos": [
+            "T184"
+          ],
+          "categoria": "SINTOMA",
+          "sinonimos": [
+            "Dyspnea, NOS",
+            "BREATHLESSNESS",
+            "Difficulty breathing",
+            "Breathless",
+            "Dyspnoea"
+          ],
+          "score_linking": 0.984,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "chest pain",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            123,
+            133
+          ],
+          "umls_id": "C0008031",
+          "nombre_normalizado": "Chest Pain",
+          "definicion": "Pressure, burning, or numbness in the chest.",
+          "tipos_semanticos": [
+            "T184"
+          ],
+          "categoria": "SINTOMA",
+          "sinonimos": [
+            "THORACIC PAIN",
+            "CHEST PAIN",
+            "Chest pain, NOS",
+            "PAIN CHEST",
+            "Chest pain"
+          ],
+          "score_linking": 0.985,
+          "contexto": {
+            "temporalidad": "antecedente",
+            "negacion": true,
+            "certeza": "confirmado"
+          }
+        },
+        {
+          "texto_original": "murmur",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            371,
+            377
+          ],
+          "umls_id": "C0018808",
+          "nombre_normalizado": "Heart murmur",
+          "definicion": "Heart sounds caused by vibrations resulting from the flow of blood through the heart. Heart murmurs can be examined by HEART AUSCULTATION, and analyzed by their intensity (6 grades), duration, timing (systolic, diastolic, or continuous), location, transmission, and quality (musical, vibratory, blowing, etc).",
+          "tipos_semanticos": [
+            "T033"
+          ],
+          "categoria": "SINTOMA",
+          "sinonimos": [
+            "Heart murmur, NOS",
+            "murmur",
+            "cardiac murmurs",
+            "Murmur, Cardiac",
+            "Murmur, Heart"
+          ],
+          "score_linking": 0.989,
+          "contexto": {
+            "negacion": true,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "negative",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            461,
+            469
+          ],
+          "umls_id": "C0205160",
+          "nombre_normalizado": "Negative",
+          "definicion": "<p>An absence finding of the specified component / analyte, organism or clinical sign based on the established threshold of the performed test or procedure.</p><p>\\[Note: Negative does not necessarily imply the complete absence of the specified item.\\]</p>",
+          "tipos_semanticos": [
+            "T033"
+          ],
+          "categoria": "SINTOMA",
+          "sinonimos": [
+            "Negative",
+            "negatives",
+            "Negative (qualifier value)",
+            "Ruled out",
+            "ruled out"
+          ],
+          "score_linking": 0.977,
+          "contexto": {
+            "negacion": true,
+            "certeza": "mencionado"
+          }
+        }
+      ],
+      "ENFERMEDAD": [
+        {
+          "texto_original": "Hypertension",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            147,
+            159
+          ],
+          "umls_id": "C0020538",
+          "nombre_normalizado": "Hypertensive disease",
+          "definicion": "Persistently high systemic arterial BLOOD PRESSURE. Based on multiple readings (BLOOD PRESSURE DETERMINATION), hypertension is currently defined as when SYSTOLIC PRESSURE is consistently greater than 140 mm Hg or when DIASTOLIC PRESSURE is consistently 90 mm Hg or more.",
+          "tipos_semanticos": [
+            "T047"
+          ],
+          "categoria": "ENFERMEDAD",
+          "sinonimos": [
+            "Systemic hypertension",
+            "systemic hypertension",
+            "Hypertensive disorder",
+            "Arterial hypertension",
+            "Hypertension"
+          ],
+          "score_linking": 0.984,
+          "contexto": {
+            "temporalidad": "antecedente",
+            "negacion": true,
+            "certeza": "confirmado"
+          }
+        },
+        {
+          "texto_original": "Diabetes Mellitus type 2",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            187,
+            211
+          ],
+          "umls_id": "C0011860",
+          "nombre_normalizado": "Diabetes Mellitus, Non-Insulin-Dependent",
+          "definicion": "A type of diabetes mellitus that is characterized by insulin resistance or desensitization and increased blood glucose levels. This is a chronic disease that can develop gradually over the life of a patient and can be linked to both environmental factors and heredity.",
+          "tipos_semanticos": [
+            "T047"
+          ],
+          "categoria": "ENFERMEDAD",
+          "sinonimos": [
+            "MATURITY-ONSET DIABETES",
+            "Diabetes mellitus type 2",
+            "type II diabetes mellitus",
+            "AODM",
+            "Diabetes, Maturity-Onset"
+          ],
+          "score_linking": 0.981,
+          "contexto": {
+            "temporalidad": "antecedente",
+            "negacion": true,
+            "certeza": "confirmado"
+          }
+        },
+        {
+          "texto_original": "Acute myocardial infarction",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            430,
+            457
+          ],
+          "umls_id": "C0155626",
+          "nombre_normalizado": "Acute myocardial infarction",
+          "definicion": "Necrosis of the myocardium, as a result of interruption of the blood supply to the area. It is characterized by a severe and rapid onset of symptoms that may include chest pain, often radiating to the left arm and left side of the neck, dyspnea, sweating, and palpitations.",
+          "tipos_semanticos": [
+            "T047"
+          ],
+          "categoria": "ENFERMEDAD",
+          "sinonimos": [
+            "Acute myocardial infarction",
+            "Acute myocardial infarction NOS",
+            "MYOCARDIAL INFARCTION ACUTE",
+            "MI, ACUTE",
+            "Acute myocardial infarction, unspecified site"
+          ],
+          "score_linking": 0.959,
+          "contexto": {
+            "negacion": true,
+            "certeza": "mencionado"
+          }
+        }
+      ],
+      "PROCEDIMIENTO": [
+        {
+          "texto_original": "diagnosed",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            160,
+            169
+          ],
+          "umls_id": "C0011900",
+          "nombre_normalizado": "Diagnosis",
+          "definicion": "The determination of the nature of a disease or condition, or the distinguishing of one disease or condition from another. Assessment may be made through physical examination, laboratory tests, or the likes. Computerized programs may be used to enhance the decision-making process.",
+          "tipos_semanticos": [
+            "T060"
+          ],
+          "categoria": "PROCEDIMIENTO",
+          "sinonimos": [
+            "diagnosing",
+            "Diagnosis (observable entity)",
+            "Diagnostic",
+            "diagnosis",
+            "diagnoses"
+          ],
+          "score_linking": 0.983,
+          "contexto": {
+            "temporalidad": "antecedente",
+            "negacion": true,
+            "certeza": "confirmado"
+          }
+        }
+      ],
+      "MEDICAMENTO": [
+        {
+          "texto_original": "Losartan",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            241,
+            249
+          ],
+          "umls_id": "C0126174",
+          "nombre_normalizado": "losartan",
+          "definicion": "An antagonist of ANGIOTENSIN TYPE 1 RECEPTOR with antihypertensive activity due to the reduced pressor effect of ANGIOTENSIN II.",
+          "tipos_semanticos": [
+            "T109",
+            "T121"
+          ],
+          "categoria": "MEDICAMENTO",
+          "sinonimos": [
+            "2-n-butyl-4-chloro-5-hydroxymethyl-1-[(2'-(1H-tetrazol-5-yl)biphenyl-4-yl)methyl]imidazole",
+            "Losartan (substance)",
+            "(2-butyl-4-chloro-1-{[2'-(1H-tetrazol-5-yl)biphenyl-4-yl]methyl}-1H-imidazol-5-yl)methanol",
+            "Product containing losartan (medicinal product)",
+            "2-Butyl-4-chloro-1-[[2'-(1H-tetrazol-5-yl)[1,1'-biphenyl]-4-yl]methyl]-1H-imidazole-5-methanol"
+          ],
+          "score_linking": 0.988,
+          "contexto": {
+            "temporalidad": "actual",
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "Metformin",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            274,
+            283
+          ],
+          "umls_id": "C0025598",
+          "nombre_normalizado": "metformin",
+          "definicion": "A biguanide hypoglycemic agent used in the treatment of non-insulin-dependent diabetes mellitus not responding to dietary modification. Metformin improves glycemic control by improving insulin sensitivity and decreasing intestinal absorption of glucose. (From Martindale, The Extra Pharmacopoeia, 30th ed, p289)",
+          "tipos_semanticos": [
+            "T109",
+            "T121"
+          ],
+          "categoria": "MEDICAMENTO",
+          "sinonimos": [
+            "Dimethylbiguanid",
+            "Metformin",
+            "Dimethylguanylguanidine",
+            "1,1-Dimethylbiguanide",
+            "METFORMIN"
+          ],
+          "score_linking": 0.936,
+          "contexto": {
+            "negacion": false,
+            "certeza": "mencionado"
+          }
+        },
+        {
+          "texto_original": "medications",
+          "tipo_ner": "ENTITY",
+          "posicion": [
+            417,
+            428
+          ],
+          "umls_id": "C0013227",
+          "nombre_normalizado": "Pharmaceutical Preparations",
+          "definicion": "Drugs intended for human or veterinary use, presented in their finished dosage form. Included here are materials used in the preparation and/or formulation of the finished dosage form.",
+          "tipos_semanticos": [
+            "T121"
+          ],
+          "categoria": "MEDICAMENTO",
+          "sinonimos": [
+            "Drug/agent",
+            "drugs",
+            "Preparations, Pharmaceutic",
+            "Medicinal product (product)",
+            "Medication, NOS"
+          ],
+          "score_linking": 0.984,
+          "contexto": {
+            "negacion": true,
+            "certeza": "mencionado"
+          }
+        }
+      ]
+    },
+    "abreviaturas": [],
+    "estadisticas": {
+      "OTRO": 19,
+      "SINTOMA": 4,
+      "ENFERMEDAD": 3,
+      "PROCEDIMIENTO": 1,
+      "MEDICAMENTO": 3
+    }
+  },
+  "query_enriquecido": "Clinical case: A 65-year-old male comes to an emergency due to a 3-day condition characterized by dyspnea of medium effort and oppressive chest pain. Background: Hypertension diagnosed 10 years ago and Diabetes Mellitus type 2. Currently in treatment with Losartan 50mg every 12 hours and Metformin 850mg once a day. Physical examination: PA 150/90 mmHg, FC 95 bpm. Decreased vesicular murmur in bases. It denies allergies to known medications. Acute myocardial infarction by negative cardiac enzymes is ruled out.\n\nDiagnosed conditions:\n- Hypertensive disease (UMLS: C0020538)\n- Diabetes Mellitus, Non-Insulin-Dependent (UMLS: C0011860)\n- Acute myocardial infarction (UMLS: C0155626)\n\nPresenting symptoms:\n- Dyspnea ()\n- Chest Pain (antecedente)\n- Heart murmur ()\n- Negative ()\n\nCurrent medications:\n- losartan\n- metformin\n- Pharmaceutical Preparations\n\nWhat is the most likely diagnosis and recommended management?",
+  "documentos_recuperados": [
+    "GUIDELINE: CONGESTIVE HEART FAILURE (CHF)\nRISK FACTORS:\n- Hypertension (main cause)\n- Diabetes Mellitus\n- Coronary artery disease\n- Advanced age (>65 years)\nCLINICAL PRESENTATION:\nSymptoms:\n- Exertional dyspnea (cardinal symptom)\n- Orthopnea\n- Paroxysmal nocturnal dyspnea\n- Fatigue\n- Lower limb edema\nSigns:\n- Tachycardia\n- Pulmonary crackles\n- Jugular venous distension\n- Hepatomegaly\nDIAGNOSIS:\n1. Echocardiogram (Gold standard)\n   - Evaluate EF (ejection fraction)\n2. BNP/Pro-BNP",
+    "DIAGNOSIS:\n1. Echocardiogram (Gold standard)\n   - Evaluate EF (ejection fraction)\n2. BNP/Pro-BNP\n   - BNP >100 pg/mL suggests HF\n3. Chest X-ray\n   - Cardiomegaly, pulmonary congestion\nTREATMENT:\nGeneral measures:\n- Salt restriction (<2g/day)\n- Fluid control\n  - Moderate exercise (when stable)\nPharmacologic:\n- Diuretics (furosemide)\n- ACE inhibitors/ARBs (continue if already taking)\n- ⚠️ METFORMIN: CONTRAINDICATED in decompensated HF\n  * Risk of lactic acidosis\n  * Temporarily suspend",
+    "* Risk of lactic acidosis\n  * Temporarily suspend\nDIABETIC PATIENT WITH HF:\n- Adjust hypoglycemics (avoid metformin)\n- Strict BP control\n- Frequent monitoring\nREFERENCE: ESC Guidelines for Heart Failure 2024"
+  ],
+  "respuesta_llm_en": "### Analysis and Differential Diagnosis\n\n#### Clinical Presentation\nThe patient presents with exertional dyspnea, which is a cardinal symptom of congestive heart failure (CHF). The presence of orthopnea, paroxysmal nocturnal dyspnea, and lower limb edema further supports this diagnosis. Additionally, the patient has hypertension and diabetes mellitus, both of which are risk factors for CHF.\n\n#### Differential Diagnosis\nWhile the primary diagnosis is CHF, it's important to consider other potential causes of dyspnea and chest pain:\n\n1. **Acute Coronary Syndrome (ACS)**: Although the acute myocardial infarction was ruled out by negative cardiac enzymes, ACS should still be considered as a possibility given the patient’s history of coronary artery disease.\n   \n2. **Pulmonary Embolism (PE)**: Given the dyspnea and chest pain, PE should also be considered, especially if there are signs of right-sided heart failure such as jugular venous distension.\n\n3. **Aortic Stenosis**: The decreased vesicular murmur in the bases could suggest aortic stenosis, although this is less common in patients with hypertension and diabetes.\n\n4. **Valvular Heart Disease**: Other valvular issues like mitral regurgitation or aortic regurgitation might present similarly.\n\n#### Management Recommendations\n\nGiven the clinical presentation and risk factors, the most likely diagnosis is **Congestive Heart Failure (CHF)**.\n\n**Management Recommendations:**\n\n1. **Echocardiogram**: This is crucial to assess the ejection fraction and identify the underlying cause of CHF. It will help guide further management.\n\n2. **B-type Natriuretic Peptide (BNP) Measurement**: Since the patient has CHF risk factors, measuring BNP levels can confirm the diagnosis. If BNP > 100 pg/mL, it strongly suggests CHF.\n\n3. **Chest X-ray**: To evaluate for cardiomegaly and pulmonary congestion, which are typical findings in CHF.\n\n4. **Salt Restriction and Fluid Control**: Implement these general measures to manage fluid overload.\n\n5. **Pharmacotherapy**:\n   - **Diuretics (Furosemide)**: To manage fluid retention and reduce preload.\n   - **ACE Inhibitors/ARBs (Continue if Already Taking)**: To improve left ventricular function and reduce mortality in CHF.\n   - **Avoid Metformin**: Due to the risk of lactic acid",
+  "respuesta_final_es": "### Análisis y Diagnóstico Diferencial Presentación Clínica El paciente presenta disnea por esfuerzo, que es un síntoma cardinal de insuficiencia cardíaca congestiva (CHF).La presencia de ortopnea, disnea paroxística nocturna y edema de extremidades inferiores.Además, el paciente tiene hipertensión y diabetes mellitus, ambos factores de riesgo para la CHF. • Diagnóstico Diferencial Mientras que el diagnóstico primario es CHF, es importante considerar otras posibles causas de disnea y dolor torácico: 1. ** Síndrome coronario agudo (ACS)**: Aunque el infarto agudo de miocardio fue descartado por enzimas cardiacas negativas, el ACS todavía debe ser considerado como una posibilidad dada la historia del paciente de enfermedad arterial coronaria y la evaluación de la misma.",
+  "llm_usado": "biomistral",
+  "timestamp": "2026-01-06T21:26:02.880131"
+}
